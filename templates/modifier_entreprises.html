@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/bootstrap.min.css') }}">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <aside class="col-12 col-md-3 col-lg-2 bg-light border-end p-3">
+                <h2 class="h5 mb-3">Menu</h2>
+                <nav class="nav nav-pills flex-column gap-1">
+                    <a href="{{ url_for('ajouter_new_categorie_route') }}" class="nav-link">Ajouter un contact</a>
+                    <a href="{{ url_for('index') }}" class="nav-link " aria-current="page">Afficher les contacts</a>
+                    <a href="{{ url_for('rechercher_contact_route') }}" class="nav-link">Rechercher un contact</a>
+                    <!-- <a href="{{ url_for('modifier_contact_route') }}" class="nav-link active">Modifier un contact</a> -->
+                    <a href="{{ url_for('gerer_entreprise_route') }}" class="nav-link">Gérer les entreprises</a>
+                </nav>
+            </aside>
+
+            <div class="col-12 col-md-9 col-lg-12 p-4">
+                <h1 class="h2 mb-4">Modifier entreprise</h1>
+                {% for category, message in get_flashed_messages(with_categories=true) %}
+                    <div class="alert {{ 'alert-success' if category == 'success' else 'alert-danger' }}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                <div class="card" shadow-sm>
+                    {% for contact in updated_data %}
+                    <form action="{{ url_for('modifier_entreprises_route') }}" method="post">
+                        <input type="hidden" name="contact_id" value="{{ contact.contact_id }}">
+                            <div class="form_group m-2">
+                                <label> {{contact.nom_entreprise}} </label>
+                                <input type="text" name="nom_entre_update" value="{{ contact.nom_entreprise or '' }}" placeholder="nouveau nom_entre">
+                            </div>
+                            <div class="form_group m-2">
+                                <label> {{contact.specialisation}} </label>
+                                <input type="text" name="specialisation_update" value="{{ contact.specialisation or '' }}" placeholder="nouveau specialisation">
+                            </div>
+                        <button type="submit" class="btn btn-primary m-2">Enregistrer</button>
+                        <a href="{{ url_for('gerer_entreprise_route') }}" class="btn btn_secondary">back</a>
+                    </form>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

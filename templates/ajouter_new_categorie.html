@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ajouter new categorie</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/bootstrap.min.css') }}">
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <aside class="col-12 col-md-3 col-lg-2 bg-light border-end p-3">
+                <h2 class="h5 mb-3">Menu</h2>
+                <nav class="nav nav-pills flex-column gap-1">
+                    <a href="{{ url_for('ajouter_new_categorie_route') }}" class="nav-link active">Ajouter un contact</a>
+                    <a href="{{ url_for('index') }}" class="nav-link " aria-current="page">Afficher les contacts</a>
+                    <a href="{{ url_for('rechercher_contact_route') }}" class="nav-link">Rechercher un contact</a>
+                    <!-- <a href="{{ url_for('modifier_contact_route') }}" class="nav-link">Modifier un contact</a> -->
+                    <a href="{{ url_for('gerer_entreprise_route') }}" class="nav-link">Gérer les entreprises</a>
+                </nav>
+            </aside>
+
+            <main class="col-12 col-md-9 col-lg-10 p-4">
+                <!-- <h1 class="h2 mb-4">Ajouter new categorie</h1> -->
+                <!-- <div class="card shadow-sm">
+                    <form action="{{ url_for('ajouter_new_categorie_route') }}" method="post">
+                        <div class="form_group m-2">
+                            <label for="">nom de categorie *</label>
+                            <input type="text" name="nom_entreprise" required>
+                        </div>
+
+                        <div class="form_group m-2">
+                            <label for="">specialisation *</label>
+                            <input type="text" name="specialisation">
+                        </div>
+                        <button type="submit" class="btn btn-primary m-2">Add</button>
+                        <a href="{{ url_for('index') }}" class="btn btn_secondary m-2">Back</a>
+                    </form>
+                </div> -->
+
+                <h1 class="h2 mb-4">Ajouter new contact</h1>
+                <div class="card shadow-sm">
+                    <form action="{{ url_for('ajouter_contact_route') }}" method="post">
+                        <div class="form_group m-2">
+                            <label for="">nom *</label>
+                            <input type="text" name="nom" required>
+                        </div>
+
+                        <div class="form_group m-2">
+                            <label for="">prénom *</label>
+                            <input type="text" name="prenom" required>
+                        </div>
+
+                        <div class="form_group m-2">
+                            <label for="">Tel *</label>
+                            <input type="tel" name="tel" required>
+                        </div>
+
+                        <div class="form_group m-2">
+                            <label for="">nom d'Entreprise </label>
+                            <input type="text" name="nom_entre">
+                        </div>
+
+                        <div class="form_group m-2">
+                            <label for="">poste </label>
+                            <input type="text" name="poste">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary m-2">Add</button>
+                        <a href="{{ url_for('index') }}" class="btn btn_secondary m-2">Back</a>
+                    </form>
+                </div>
+            </main>
+        </div>
+
+
+    </div>
+</body>
+</html>

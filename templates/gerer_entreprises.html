@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gérer les entreprises</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/bootstrap.min.css') }}">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <aside class="col-12 col-md-3 col-lg-2 bg-light border-end p-3">
+                <h2 class="h5 mb-3">Menu</h2>
+                <nav class="nav nav-pills flex-column gap-1">
+                    <a href="{{ url_for('ajouter_new_categorie_route') }}" class="nav-link">Ajouter un contact</a>
+                    <a href="{{ url_for('index') }}" class="nav-link " aria-current="page">Afficher les contacts</a>
+                    <a href="{{ url_for('rechercher_contact_route') }}" class="nav-link">Rechercher un contact</a>
+                    <a href="{{ url_for('gerer_entreprise_route') }}" class="nav-link active">Gérer les entreprises</a>
+                </nav>
+            </aside>
+
+            <main class="col-12 col-md-9 col-lg-10 p-4">
+                <h1 class="h2 mb-4">Ajouter new categorie</h1>
+                <div class="card shadow-sm">
+                    <form action="{{ url_for('gerer_entreprise_route') }}" method="post">
+                        <div class="form_group m-2">
+                            <label for="">nom de categorie *</label>
+                            <input type="text" name="nom_entreprise" required>
+                        </div>
+
+                        <div class="form_group m-2">
+                            <label for="">specialisation *</label>
+                            <input type="text" name="specialisation">
+                        </div>
+                        <button type="submit" class="btn btn-primary m-2">Add</button>
+                        <a href="{{ url_for('index') }}" class="btn btn_secondary m-2">Back</a>
+                    </form>
+                </div>
+
+                <div class="card shadow-sm">                    
+                    {% for company in companies %}
+                        {% set contacts_table_id = 'company-contacts-' ~ loop.index %}
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <button type="button" class="btn btn-info mb-2" data-bs-toggle="collapse" data-bs-target="#{{ contacts_table_id }}" aria-expanded="false" aria-controls="{{ contacts_table_id }}">{{ company['nom_entreprise'] }}</button>
+                            <form action="{{ url_for('delete_entreprise_route') }}" method="post" onsubmit="return confirm('Delete this category? Its contacts will be kept.');">
+                                <input type="hidden" name="entreprise_id" value="{{ company['entreprise_id'] }}">
+                                <button type="submit" class="btn btn-danger mb-2">Delete category</button>
+                            </form>
+                        </div>
+                        <div class="table-responsive collapse mb-3" id="{{ contacts_table_id }}">
+                            <table class="table table-striped table-bordered mb-0 align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Contact_id</th>
+                                        <th>Nom</th>
+                                        <th>Prenom</th>
+                                        <th>Tel</th>
+                                        <th>Entreprise</th>
+                                        <th>Position</th>
+                                        <th>Specialisation</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for contact in contacts %}
+                                    {% if contact.nom_entreprise == company['nom_entreprise'] %}
+                                    <tr>
+                                        <td>{{ contact.contact_id }}</td>
+                                        <td>{{ contact.nom }}</td>
+                                        <td>{{ contact.prenom }}</td>
+                                        <td>{{ contact.tel }}</td>
+                                        <td>{{ contact.nom_entreprise }}</td>
+                                        <td>{{ contact.position }}</td>
+                                        <td>{{ contact.specialisation }}</td>
+                                        <td>
+                                            <a href="{{ url_for('modifier_entreprises_route', contact_id=contact.contact_id) }}" class="btn btn-success">Update</a>
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endfor %}
+                </div>
+
+
+            </main>
+
+
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='bootstrap/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>
